@@ -1,0 +1,189 @@
+// Test file for Bakery Shop API
+// ใช้โปรแกรม Postman หรือ Insomnia ร่วมกับ requests นี้
+
+const BASE_URL = 'http://localhost:5000/api';
+
+// ==================== AUTH ====================
+
+// 1. Register User
+POST /auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@bakery.com",
+  "password": "admin123",
+  "fullName": "Admin User",
+  "phone": "0812345678"
+}
+
+// Response: { message, userId, token, user }
+
+---
+
+// 2. Login User
+POST /auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@bakery.com",
+  "password": "admin123"
+}
+
+// Response: { message, userId, token, user }
+
+---
+
+// ==================== PRODUCTS ====================
+
+// 3. Create Product
+POST /products
+Content-Type: application/json
+
+{
+  "name": "Chocolate Croissant",
+  "description": "Fluffy croissant with chocolate",
+  "price": 45,
+  "stock": 20,
+  "category": "Pastry",
+  "image": "https://example.com/croissant.jpg"
+}
+
+// Response: { message, product }
+
+---
+
+// 4. Get All Products
+GET /products
+
+// Response: [{ _id, name, price, stock, ... }]
+
+---
+
+// 5. Update Product
+PUT /products/{productId}
+Content-Type: application/json
+
+{
+  "name": "Chocolate Croissant",
+  "price": 50,
+  "stock": 15
+}
+
+// Response: { message, product }
+
+---
+
+// 6. Delete Product
+DELETE /products/{productId}
+
+// Response: { message }
+
+---
+
+// 7. Search Products
+GET /products/search/Chocolate
+
+// Response: [{ matching products }]
+
+---
+
+// ==================== ORDERS ====================
+
+// 8. Create Order
+POST /orders
+Content-Type: application/json
+
+{
+  "customerName": "John Smith",
+  "customerPhone": "0987654321",
+  "productName": "Chocolate Croissant",
+  "quantity": 3,
+  "totalPrice": 135,
+  "orderType": "purchase"
+}
+
+// Response: { message, order }
+
+---
+
+// 9. Create Booking
+POST /orders
+Content-Type: application/json
+
+{
+  "customerName": "Jane Doe",
+  "customerPhone": "0912345678",
+  "productName": "Wedding Cake",
+  "quantity": 1,
+  "totalPrice": 2000,
+  "orderType": "booking",
+  "deliveryDate": "2024-12-25"
+}
+
+// Response: { message, order }
+
+---
+
+// 10. Get All Orders
+GET /orders
+
+// Response: [{ _id, customerName, status, ... }]
+
+---
+
+// 11. Update Order Status
+PUT /orders/{orderId}/status
+Content-Type: application/json
+
+{
+  "status": "confirmed"
+}
+
+// Valid statuses: pending, confirmed, ready, completed, cancelled
+// Response: { message, order }
+
+---
+
+// 12. Get Orders by Status
+GET /orders/status/pending
+
+// Response: [{ orders with pending status }]
+
+---
+
+// 13. Get Order Statistics
+GET /orders/stats/summary
+
+// Response: { totalOrders, pendingOrders, completedOrders, totalRevenue }
+
+---
+
+// ==================== USERS ====================
+
+// 14. Get User Profile
+GET /users/{userId}
+
+// Response: { _id, name, email, phone, ... }
+
+---
+
+// 15. Update User Profile
+PUT /users/{userId}
+Content-Type: application/json
+
+{
+  "fullName": "Updated Name",
+  "phone": "0811111111",
+  "profileImage": "https://example.com/profile.jpg"
+}
+
+// Response: { message, user }
+
+---
+
+// ==================== HEALTH CHECK ====================
+
+// 16. Health Check
+GET /health
+
+// Response: { message, mongodb, timestamp }
